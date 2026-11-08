@@ -1,6 +1,16 @@
-%% L7_TREINO_INDIVIDUAL.m (SEM zona morta, d = 0; historico: mostra a dependencia da amplitude que levou a modelar a zona morta) - ARMAX(3,4,3,1) treinado em cada ficheiro de ID sozinho vs merge das 3; valida nas 2 validacoes (1 V e 0,5 V).
-% Corre com a pasta atual = L7_revisao:  matlab -batch l7_treino_individual
-% (a coluna "pos" usa cumsum do sinal derivado+filtrado; diferente do fit de posicao de l7_diagnostico.m)
+%% L7_TREINO_INDIVIDUAL.m — Histórico: treino por ficheiro sem zona morta (d = 0)
+% =====================================================================
+% OBJETIVO
+%   Mostra que treinar em apenas um ficheiro de ID produz fits instáveis
+%   (dependentes da amplitude), justificando o merge dos 3 ficheiros e
+%   o modelo da zona morta. Sem zona morta (d = 0) por design — é o
+%   histórico que motivou a introdução de d = 0,25 V.
+%   ARMAX(3,4,3,1) treinado em cada ficheiro de ID isolado vs. merge
+%   dos 3; valida nas 2 validações (1 V e 0,5 V).
+%
+% COMO CORRER
+%   matlab -batch l7_treino_individual     (pasta atual = L7_revisao/)
+% =====================================================================
 C=load('../L2-L3_sensores/calibracao_sensores.mat','Kp','Ke','offset'); Ts=0.02; af=0.8; Af=[1 -af]; Bf=(1-af)*[1 -1]; nd=400;
 nm={'dados_ID_quadrada_1V','dados_ID_prbs_1Hz_0.5','dados_ID_prbs_2_5Hz_0.5','dados_validacao','dados_ID_validacao_0_5'};
 for k=1:5, S=load(['../L4_identificacao/' nm{k} '.mat'],'ScopeData').ScopeData; S=S(nd+1:end,:); yt=S(:,3)*C.Kp+(S(:,4)-C.offset)*C.Ke; u{k}=detrend(S(:,2),'constant'); yf{k}=detrend(filter(Bf,Af,yt-yt(1)),'constant'); end

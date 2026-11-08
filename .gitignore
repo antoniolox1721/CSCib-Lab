@@ -1,0 +1,23 @@
+# Artefactos de compilação Simulink (gerados automaticamente, não editar)
+*_sldrt_win32/
+*_sldrt_win64/
+slprj/
+*.rxw32
+*.rxw64
+*.autosave
+
+# Binários e objectos de compilação
+*.obj
+*.bc
+*.bat
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Ficheiros temporários MATLAB
+*.asv
+
+# Backups de editores
+*~
+.DS_Store
